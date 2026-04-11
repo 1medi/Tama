@@ -1,29 +1,29 @@
 import "./globals.css";
-import { Source_Sans_3, DM_Serif_Display } from "next/font/google";
+import { Lilita_One } from "next/font/google";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 
-const sourceSans = Source_Sans_3({
+const display = Lilita_One({
   subsets: ["latin"],
-  variable: "--font-body",
-});
-
-const headingFont = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-heading",
+  weight: "400",
+  variable: "--font-display",
 });
 
 export const metadata = {
-  title: "Tama Supermarket",
-  description: "Since 2017.",
+  title: "Tama Supermarket | Filipino & Asian Groceries in Vancouver",
+  description:
+    "Filipino and Asian groceries, $1 veggies and fruit every day, frozen goods, snacks and pantry staples at 698 Kingsway, Vancouver. Open daily.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html data-theme="retro" lang="en">
-      <body
-        className={`${sourceSans.variable} ${headingFont.variable} min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(169,199,190,0.25),_transparent_35%),radial-gradient(circle_at_top_right,_rgba(217,163,143,0.18),_transparent_30%),linear-gradient(to_bottom,_#F7F4EF,_#ffffff_60%)] text-black`}
-      >
-        {children}
+    <html lang="en" className={display.variable}>
+      <body>
+        <div className="tm-page">
+          <Header />
+          <main className="tm-main">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

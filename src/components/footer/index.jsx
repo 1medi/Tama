@@ -1,39 +1,16 @@
+import Link from "next/link";
+import { store } from "@/data/store";
+
 export default function Footer() {
   return (
-    <>
-      <footer className="bg-white rounded-lg shadow-sm m-4 dark:bg-gray-800">
-        <div className="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-          <span className="text-sm text-gray-500 sm:text-center dark:text-gray-400">
-            © 2017{" "}
-            <a href="https://flowbite.com/" className="hover:underline">
-              Tama Supermarket LTD
-            </a>
-            . All Rights Reserved.
-          </span>
-          <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
-            <li>
-              <a href="#About" className="hover:underline me-4 md:me-6">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="/pages/privacy" className="hover:underline me-4 md:me-6">
-                Privacy Policy
-              </a>
-            </li>
-            <li>
-              <a href="/pages/terms" className="hover:underline me-4 md:me-6">
-                Licensing
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-      </footer>
-    </>
+    <footer className="tm-footer">
+      <nav aria-label="Footer">
+        <Link href="/">Home</Link> | <Link href="/pages/products">Products</Link> |{" "}
+        <Link href="/#about">About</Link> | <Link href="/#contact">Contact</Link> |{" "}
+        <Link href="/#faq">FAQ</Link> | <Link href="/pages/privacy">Privacy Policy</Link> |{" "}
+        <Link href="/pages/terms">Terms of Use</Link>
+      </nav>
+      <p>© 2017 Tama Supermarket LTD. All Rights Reserved. {store.address}</p>
+    </footer>
   );
 }

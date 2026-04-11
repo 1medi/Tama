@@ -1,81 +1,49 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import Tama from "/public/tama.svg";
+import OpenNow from "@/components/openNow";
+import { departments, store } from "@/data/store";
 
-const navigation = [
+const tabs = [
+  { name: "Home", link: "/" },
+  { name: "All Products", link: "/pages/products" },
+  { name: "Hours & Map", link: "/#contact" },
   { name: "About", link: "/#about" },
-  { name: "Products", link: "/#products" },
-  { name: "Contact", link: "/#contact" },
   { name: "FAQ", link: "/#faq" },
-
 ];
 
-export default function Navbar() {
+export default function Header() {
   return (
-    <header className="w-full border-b border-neutral-200 bg-[#fff3eb]/80 backdrop-blur-md sticky top-0 z-50">
-      <div className="max-w-[1400px] mx-auto flex items-center justify-between px-6 py-4">
-        <div className="lg:hidden">
-          <label htmlFor="my-drawer" className="cursor-pointer">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </label>
-        </div>
-
-        <div className="flex-1 flex justify-center lg:justify-start">
-          <Link href="/">
-            <Image
-              src={Tama}
-              alt="Tama wordmark"
-              height={40}
-              className="object-contain"
-            />
-          </Link>
-        </div>
-
-        <nav className="hidden lg:flex items-center gap-8">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.link}
-              className="text-sm font-medium text-neutral-700 hover:text-black transition"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
+    <header className="tm-header">
+      <div className="tm-topline">
+        <OpenNow />
+        <span>
+          <a href={store.phoneHref}>{store.phone}</a> |{" "}
+          <a href={store.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+        </span>
       </div>
 
-      <input id="my-drawer" type="checkbox" className="drawer-toggle" />
-
-      <div className="drawer-side z-50">
-        <label htmlFor="my-drawer" className="drawer-overlay"></label>
-
-        <div className="w-72 min-h-full bg-white p-6 flex flex-col gap-6">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.link}
-              className="text-lg font-medium text-neutral-800"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </div>
+      <div className="tm-masthead">
+        <Link href="/" className="tm-logo">
+          <Image src="/tama.svg" alt="Tama Supermarket" width={178} height={70} priority />
+        </Link>
+        <form action="/pages/products" className="tm-search" role="search">
+          <input type="search" name="q" aria-label="Search products" placeholder="Search products..." />
+          <button type="submit" className="tm-btn">Search</button>
+        </form>
       </div>
+
+      <nav className="tm-tabs" aria-label="Main">
+        {tabs.map((t) => (
+          <Link key={t.name} href={t.link}>{t.name}</Link>
+        ))}
+      </nav>
+      <nav className="tm-subnav" aria-label="Departments">
+        {departments.map((d) => (
+          <Link key={d.slug} href={`/pages/products?dept=${d.slug}`}>{d.title}</Link>
+        ))}
+      </nav>
     </header>
   );
 }
