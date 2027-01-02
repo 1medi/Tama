@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { Lilita_One } from "next/font/google";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
@@ -31,6 +32,7 @@ export default function Shell({ lang, children }) {
           <main id="main" tabIndex={-1} className="tm-main">{children}</main>
           <Footer lang={lang} />
         </div>
+        <Analytics />
       </body>
     </html>
   );

@@ -42,7 +42,7 @@ function structuredData(lang) {
       addressCountry: "CA",
     },
     hasMap: store.directions,
-    sameAs: [store.instagram],
+    sameAs: [store.instagram, store.facebook],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: week,

@@ -5,6 +5,7 @@ export const store = {
   phoneHref: "tel:+16045599593",
   email: "tamasupermarket@gmail.ca",
   instagram: "https://www.instagram.com/tamasupermarket/",
+  facebook: "https://www.facebook.com/profile.php?id=100066806259047",
   directions:
     "https://www.google.com/maps/dir/?api=1&destination=Tama+Supermarket+Vancouver+BC",
   // Same hours every day, 24h clock, Vancouver time.

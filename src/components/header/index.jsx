@@ -27,6 +27,7 @@ export default function Header({ lang }) {
         <div>
           <a href={store.phoneHref}>{store.phone}</a>
           <External t={t} href={store.instagram}>Instagram</External>
+          <External t={t} href={store.facebook}>Facebook</External>
           <LangSwitch lang={lang} />
           <ThemeToggle night={t.night} day={t.day} />
         </div>
