@@ -5,9 +5,9 @@ import { formatHour, getHours } from "@/data/store";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-export default function OpenNow() {
+export default function OpenNow({ t }) {
   const hours = useHours();
-  if (!hours) return <span className="tm-status">Open daily</span>;
+  if (!hours) return <span className="tm-status">{t.idle}</span>;
 
   const { isOpen, today, hour } = hours;
   // After closing, the next opening is tomorrow, which may have other hours.
@@ -18,8 +18,8 @@ export default function OpenNow() {
     <span className={`tm-status ${isOpen ? "is-open" : "is-closed"}`}>
       <i aria-hidden="true" />
       {isOpen
-        ? `Open now until ${formatHour(today.closes)}`
-        : `Closed now, opens ${formatHour(next.opens)}`}
+        ? t.open.replace("{time}", formatHour(today.closes))
+        : t.closed.replace("{time}", formatHour(next.opens))}
     </span>
   );
 }

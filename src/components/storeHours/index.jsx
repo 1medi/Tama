@@ -1,21 +1,17 @@
 "use client";
 
 import useHours from "@/components/useHours";
-import { formatHour, formatHours, store } from "@/data/store";
+import { formatHours, store } from "@/data/store";
 
-const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
-export default function StoreHours() {
+export default function StoreHours({ days, noticeLabel, noticeText }) {
   const hours = useHours();
-  const special = store.specialHours;
-  const showNotice = special && (hours?.showNotice ?? true);
+  const showNotice = store.specialHours && (hours?.showNotice ?? true);
 
   return (
     <>
       {showNotice && (
         <p className="tm-notice">
-          <strong>{special.label} hours:</strong> for the month of {special.label} we will
-          be open from {formatHour(special.opens)} to {formatHour(special.closes)}.
+          <strong>{noticeLabel}</strong> {noticeText}
         </p>
       )}
       <table className="tm-hours">

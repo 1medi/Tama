@@ -11,7 +11,7 @@ export const store = {
   hours: { opens: 10, closes: 20 },
   // Temporary hours for one month. The notice and hours switch off by
   // themselves afterwards. Set to null when there are none.
-  specialHours: { year: 2027, month: 1, label: "January", opens: 10, closes: 21 },
+  specialHours: { year: 2027, month: 1, label: { en: "January", tl: "Enero" }, opens: 10, closes: 21 },
 };
 
 export const formatHour = (h) => `${h % 12 || 12}:00 ${h < 12 ? "AM" : "PM"}`;
@@ -48,18 +48,18 @@ export function getHours(date) {
 }
 
 export const departments = [
-  { slug: "produce", title: "Fresh Produce", image: "/1.jpg", burst: "$1!", cats: ["Vegetables", "Fruit"] },
-  { slug: "pantry", title: "Pantry Staples", image: "/IMG_0667.jpg", cats: ["Canned", "Cooking", "Coconut", "Powders \\ Mix", "Oils", "Legumes", "Baking"] },
-  { slug: "rice-noodles", title: "Rice & Noodles", image: "/IMG_7517.jpg", cats: ["Rice \\ Grain", "Noodle", "Pasta"] },
-  { slug: "frozen", title: "Frozen Goods", image: "/IMG_0916.jpg", cats: ["Frozen", "Frozen Treats"] },
-  { slug: "snacks-drinks", title: "Snacks & Drinks", image: "/IMG_0885.jpg", cats: ["Snacks", "Chips", "Crackers / Cookies", "Candy \\ Chocolate", "Drink", "Juice", "Sody Pops"] },
-  { slug: "sauces", title: "Sauces & Condiments", image: "/IMG_0639.jpg", cats: ["Sauce \\ Paste", "Herbs \\ Seasonings", "Salsas", "Spreads"] },
-  { slug: "body-care", title: "Body Care", image: "/IMG_0620.jpg", cats: ["Body Care", "Bathroom"] },
-  { slug: "fruit", title: "Seasonal Fruit", image: "/IMG_8655.jpg", cats: ["Fruit"] },
+  { slug: "produce", image: "/1.jpg", burst: "$1!", cats: ["Vegetables", "Fruit"] },
+  { slug: "pantry", image: "/IMG_0667.jpg", cats: ["Canned", "Cooking", "Coconut", "Powders \\ Mix", "Oils", "Legumes", "Baking"] },
+  { slug: "rice-noodles", image: "/IMG_7517.jpg", cats: ["Rice \\ Grain", "Noodle", "Pasta"] },
+  { slug: "frozen", image: "/IMG_0916.jpg", cats: ["Frozen", "Frozen Treats"] },
+  { slug: "snacks-drinks", image: "/IMG_0885.jpg", cats: ["Snacks", "Chips", "Crackers / Cookies", "Candy \\ Chocolate", "Drink", "Juice", "Sody Pops"] },
+  { slug: "sauces", image: "/IMG_0639.jpg", cats: ["Sauce \\ Paste", "Herbs \\ Seasonings", "Salsas", "Spreads"] },
+  { slug: "body-care", image: "/IMG_0620.jpg", cats: ["Body Care", "Bathroom"] },
+  { slug: "fruit", image: "/IMG_8655.jpg", cats: ["Fruit"] },
 ];
 
 export const brands = [
-  { name: "Mama Sita's", q: "mama sita", image: "https://upload.wikimedia.org/wikipedia/en/thumb/2/26/Mama_Sita%27s_Holding_Company_Logo.png/250px-Mama_Sita%27s_Holding_Company_Logo.png" },
+  { name: "Mama Sita's", q: "mama sita", image: "/mamasitas.png" },
   { name: "Datu Puti", q: "datu puti", image: "/datuputi.jpeg" },
   { name: "Lucky Me!", q: "lucky me", image: "/luckyme.png" },
   { name: "Silver Swan", q: "silver swan", image: "/silverswan.jpeg" },

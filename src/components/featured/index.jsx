@@ -3,48 +3,53 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const slides = [
-  { src: "/tama.jpg", title: "The Store", text: "Look for the orange awning at 698 Kingsway." },
-  { src: "/3.jpg", title: "The Produce", text: "Fresh fruit and veggies every day." },
-  { src: "/2.jpg", title: "The Shelves", text: "Canned goods, sauces and pantry staples." },
-  { src: "/IMG_8646.jpg", title: "The Peppers", text: "Stocked by hand, right on Kingsway." },
-];
+const images = ["/tama.jpg", "/3.jpg", "/2.jpg", "/IMG_8646.jpg"];
 
-export default function Featured() {
+export default function Featured({ slides, pause, play }) {
   const [current, setCurrent] = useState(0);
   const [auto, setAuto] = useState(true);
 
   useEffect(() => {
-    if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(
-      () => setCurrent((c) => (c + 1) % slides.length),
-      5000
-    );
+    if (!auto) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = setInterval(() => {
+      if (!still.matches && !document.hidden) {
+        setCurrent((c) => (c + 1) % images.length);
+      }
+    }, 5000);
     return () => clearInterval(timer);
   }, [auto]);
 
-  const slide = slides[current];
+  const [title, text] = slides[current];
 
   return (
     <div className="tm-featured">
       <div className="tm-screen">
         <Image
-          key={slide.src}
-          src={slide.src}
-          alt={slide.text}
+          key={current}
+          src={images[current]}
+          alt=""
           fill
-          priority={current === 0}
-          sizes="(max-width: 760px) 100vw, 500px"
+          preload={current === 0}
+          sizes="(max-width: 760px) 100vw, 490px"
         />
         <div className="tm-screen-caption">
-          <strong>{slide.title}</strong>
-          <span>{slide.text}</span>
+          <strong>{title}</strong>
+          <span>{text}</span>
         </div>
+        <button
+          type="button"
+          className="tm-pause"
+          aria-label={auto ? pause : play}
+          onClick={() => setAuto(!auto)}
+        >
+          <span aria-hidden="true" className={auto ? "tm-icon-pause" : "tm-icon-play"} />
+        </button>
       </div>
       <div className="tm-picker">
-        {slides.map((s, i) => (
+        {slides.map(([name], i) => (
           <button
-            key={s.src}
+            key={name}
             type="button"
             aria-pressed={i === current}
             onClick={() => {
@@ -53,9 +58,9 @@ export default function Featured() {
             }}
           >
             <span className="tm-picker-img">
-              <Image src={s.src} alt="" fill sizes="70px" />
+              <Image src={images[i]} alt="" fill sizes="60px" />
             </span>
-            <span>{s.title}</span>
+            <span>{name}</span>
           </button>
         ))}
       </div>
